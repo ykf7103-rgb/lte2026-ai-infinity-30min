@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LTE 2026｜AI INFINITY：驅動跨學科與 AI 教育生態圈</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #5d687c;
+      --paper: #f7f8fb;
+      --panel: #ffffff;
+      --line: #d8dee9;
+      --blue: #2563eb;
+      --teal: #0f766e;
+      --green: #16a34a;
+      --amber: #c77910;
+      --rose: #be185d;
+      --violet: #6d28d9;
+      --shadow: 0 28px 60px rgba(21, 32, 52, .16);
+      --radius: 8px;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(90deg, rgba(37, 99, 235, .06), rgba(15, 118, 110, .05) 44%, rgba(199, 121, 16, .06)),
+        var(--paper);
+      color: var(--ink);
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans CJK TC", system-ui, sans-serif;
+      letter-spacing: 0;
+      overflow: hidden;
+    }
+
+    button {
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    .deck-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 24px 82px;
+    }
+
+    .slide {
+      width: min(1600px, calc(100vw - 48px));
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 122px);
+      display: none;
+      position: relative;
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid rgba(23, 32, 51, .08);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .slide.active {
+      display: grid;
+      animation: slideIn .36s ease both;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(37, 99, 235, .08), transparent 28%),
+        linear-gradient(180deg, transparent 60%, rgba(15, 118, 110, .08));
+      pointer-events: none;
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      padding: 54px 64px 52px;
+    }
+
+    .split .slide-inner { grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); align-items: center; }
+    .split-wide .slide-inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; }
+    .center .slide-inner { place-items: center; text-align: center; }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: clamp(15px, 1.25vw, 20px);
+      font-weight: 800;
+      color: var(--teal);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(46px, 4.7vw, 86px);
+      line-height: 1.04;
+      font-weight: 900;
+      color: #111827;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: clamp(34px, 3.3vw, 58px);
+      line-height: 1.12;
+      font-weight: 900;
+      color: #111827;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: clamp(21px, 1.65vw, 30px);
+      line-height: 1.22;
+    }
+
+    .lead {
+      max-width: 1020px;
+      margin-bottom: 0;
+      color: #334155;
+      font-size: clamp(22px, 1.9vw, 34px);
+      line-height: 1.5;
+      font-weight: 650;
+    }
+
+    .body {
+      color: var(--muted);
+      font-size: clamp(18px, 1.45vw, 26px);
+      line-height: 1.55;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: clamp(14px, 1vw, 18px);
+      line-height: 1.55;
+    }
+
+    .badge-row, .pill-row, .source-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .badge {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .78);
+      border-radius: 999px;
+      padding: 9px 14px;
+      color: #334155;
+      font-size: clamp(14px, 1vw, 18px);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      border-radius: 999px;
+      padding: 9px 16px;
+      color: #0f172a;
+      background: #e6f3f1;
+      font-size: clamp(15px, 1vw, 20px);
+      font-weight: 850;
+    }
+
+    .hero-photo,
+    .photo-panel,
+    .hero-photo img,
+    .photo-panel img,
+    .mosaic img,
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-photo {
+      min-height: 420px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(23, 32, 51, .08);
+      box-shadow: 0 20px 46px rgba(21, 32, 52, .16);
+      position: relative;
+    }
+
+    .hero-photo.contain img { object-fit: contain; background: #fff; padding: 12px; }
+
+    .hero-photo figcaption,
+    .mosaic figcaption {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      background: rgba(17, 24, 39, .78);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: clamp(13px, .9vw, 16px);
+      font-weight: 750;
+    }
+
+    .mosaic {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: minmax(150px, 1fr);
+      gap: 12px;
+      height: 100%;
+      min-height: 520px;
+    }
+
+    .mosaic figure {
+      margin: 0;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid rgba(23, 32, 51, .08);
+      background: #e5e7eb;
+    }
+
+    .mosaic .wide { grid-column: span 2; }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .metric {
+      min-height: 150px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: clamp(36px, 3.3vw, 64px);
+      line-height: 1;
+      color: var(--blue);
+      font-weight: 950;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.1vw, 22px);
+      line-height: 1.35;
+      font-weight: 750;
+    }
+
+    .point-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .point,
+    .case-card,
+    .step,
+    .timeline-item,
+    .risk-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .point h3,
+    .case-card h3,
+    .step h3,
+    .timeline-item h3,
+    .risk-item h3 { color: #111827; }
+
+    .point p,
+    .case-card p,
+    .step p,
+    .timeline-item p,
+    .risk-item p {
+      color: var(--muted);
+      font-size: clamp(16px, 1.1vw, 21px);
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+
+    .accent-blue { border-top: 7px solid var(--blue); }
+    .accent-teal { border-top: 7px solid var(--teal); }
+    .accent-amber { border-top: 7px solid var(--amber); }
+    .accent-rose { border-top: 7px solid var(--rose); }
+    .accent-green { border-top: 7px solid var(--green); }
+    .accent-violet { border-top: 7px solid var(--violet); }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .step {
+      position: relative;
+      min-height: 178px;
+      padding-top: 28px;
+    }
+
+    .step::before {
+      content: attr(data-no);
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      color: rgba(37, 99, 235, .18);
+      font-size: clamp(36px, 3vw, 58px);
+      font-weight: 950;
+      line-height: 1;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .timeline-item {
+      min-height: 180px;
+      padding: 18px;
+      border-left: 7px solid var(--teal);
+    }
+
+    .quote {
+      margin-top: 22px;
+      padding: 22px 26px;
+      border-left: 8px solid var(--amber);
+      background: #fff7ed;
+      border-radius: var(--radius);
+      font-size: clamp(21px, 1.7vw, 30px);
+      line-height: 1.45;
+      font-weight: 850;
+      color: #3b2b16;
+    }
+
+    .two-col-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .two-col-list li,
+    .clean-list li {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      font-size: clamp(16px, 1.12vw, 22px);
+      line-height: 1.38;
+      font-weight: 750;
+      color: #253044;
+    }
+
+    .clean-list {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .thumb-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .thumb {
+      position: relative;
+      height: 170px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #e5e7eb;
+    }
+
+    .thumb span {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(17, 24, 39, .78);
+      color: #fff;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .flip {
+      min-height: 230px;
+      perspective: 1200px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 230px;
+      transform-style: preserve-3d;
+      transition: transform .65s ease;
+    }
+
+    .flip.revealed .flip-inner,
+    .flip:hover .flip-inner { transform: rotateY(180deg); }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 22px;
+      display: grid;
+      align-content: center;
+    }
+
+    .flip-face.back {
+      transform: rotateY(180deg);
+      background: #ecfdf5;
+      border-color: #9bd7bd;
+    }
+
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .roadmap .step { min-height: 240px; }
+
+    .footer-mark {
+      position: absolute;
+      left: 64px;
+      bottom: 26px;
+      z-index: 2;
+      color: rgba(23, 32, 51, .48);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .slide-no {
+      position: absolute;
+      right: 64px;
+      bottom: 26px;
+      z-index: 2;
+      color: rgba(23, 32, 51, .48);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .controls {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 30;
+      transform: translateX(-50%);
+      display: grid;
+      grid-template-columns: auto auto auto auto;
+      gap: 8px;
+      align-items: center;
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid rgba(23, 32, 51, .12);
+      border-radius: 999px;
+      padding: 8px;
+      box-shadow: 0 14px 36px rgba(21, 32, 52, .14);
+      backdrop-filter: blur(8px);
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #172033;
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover { background: #dbeafe; }
+
+    .progress-wrap {
+      position: fixed;
+      left: 24px;
+      right: 24px;
+      bottom: 86px;
+      z-index: 25;
+      height: 6px;
+      background: rgba(23, 32, 51, .12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--blue), var(--teal), var(--amber));
+      transition: width .28s ease;
+    }
+
+    .counter {
+      min-width: 74px;
+      text-align: center;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .fragment {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .32s ease, transform .32s ease;
+    }
+
+    .auto-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .fragment.visible,
+    .active .fragment.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .active .auto-in { animation: none; }
+    .active .delay-1 { animation-delay: .08s; }
+    .active .delay-2 { animation-delay: .16s; }
+    .active .delay-3 { animation-delay: .24s; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px) scale(.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes liftIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .deck-shell { padding: 10px 10px 76px; align-items: start; }
+      .slide {
+        width: calc(100vw - 20px);
+        aspect-ratio: auto;
+        min-height: calc(100vh - 96px);
+        max-height: none;
+      }
+      .split .slide-inner,
+      .split-wide .slide-inner {
+        grid-template-columns: 1fr;
+      }
+      .slide-inner { padding: 30px 22px 58px; }
+      .hero-photo, .mosaic { min-height: 260px; }
+      .metric-grid, .point-grid, .flow, .timeline, .thumb-row, .flip-grid, .risk-grid, .roadmap {
+        grid-template-columns: 1fr;
+      }
+      .footer-mark { left: 22px; }
+      .slide-no { right: 22px; }
+      .progress-wrap { left: 12px; right: 12px; bottom: 78px; }
+      .controls { bottom: 16px; }
+      .badge-row { align-items: flex-start; width: 100%; }
+      .badge {
+        flex: 1 1 100%;
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: center;
+      }
+      .hero-photo figcaption,
+      .mosaic figcaption {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        max-width: calc(100% - 20px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @media print {
+      @page { size: 16in 9in; margin: 0; }
+      body { overflow: visible; background: #fff; }
+      .deck-shell { display: block; padding: 0; }
+      .slide {
+        display: grid !important;
+        width: 16in;
+        height: 9in;
+        max-height: none;
+        page-break-after: always;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .fragment { opacity: 1 !important; transform: none !important; }
+      .controls, .progress-wrap { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck-shell" aria-live="polite">
+    <section class="slide split-wide active" data-title="封面">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow auto-in">Learning & Teaching Expo 2026｜AI in Education</p>
+          <h1 class="auto-in delay-1">AI INFINITY</h1>
+          <p class="lead auto-in delay-2">驅動跨學科與 AI 教育生態圈</p>
+          <div class="badge-row auto-in delay-3" style="margin-top:28px">
+            <span class="badge">樂善堂梁黃蕙芳紀念學校</span>
+            <span class="badge">Future Education Theatre</span>
+            <span class="badge">2026年6月25日 11:00-11:30</span>
+          </div>
+        </div>
+        <figure class="hero-photo auto-in delay-2">
+          <img src="assets/images/lwwf-group.jpg" alt="梁校師生及 AI INFINITY 團隊合照">
+          <figcaption>由校本實踐出發的 AI 教育生態圈</figcaption>
+        </figure>
+      </div>
+      <div class="footer-mark">LTE 2026</div><div class="slide-no">1 / 24</div>
+    </section>
+
+    <section class="slide split" data-title="場次定位">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">30 分鐘分享的核心問題</p>
+          <h2>如何把 AI 從工具，變成學校的學習系統？</h2>
+          <p class="body">AI INFINITY 不是單一網站或一次活動，而是一套連接課程、學生專題、教師平台和公開展示的校本設計。</p>
+          <div class="quote fragment">今天分享的不是「哪一個工具最好」，而是「學校如何持續把 AI 變成學習能力」。</div>
+        </div>
+        <div class="point-grid">
+          <article class="point accent-blue fragment"><h3>課程</h3><p>由語文、數學、科學、STEAM 到文化傳承，讓 AI 進入真實學科情境。</p></article>
+          <article class="point accent-teal fragment"><h3>學生</h3><p>以 PBL 解決生態保育、文化保育、校園安全等真實問題。</p></article>
+          <article class="point accent-amber fragment"><h3>教師</h3><p>用 AI 資源平台降低製作與行政負擔，建立共同備課循環。</p></article>
+        </div>
+      </div>
+      <div class="footer-mark">場次定位</div><div class="slide-no">2 / 24</div>
+    </section>
+
+    <section class="slide center" data-title="三個帶走">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">Expected Takeaways</p>
+          <h2>三個可以即場帶走的做法</h2>
+          <div class="point-grid" style="margin-top:22px">
+            <article class="point accent-blue fragment"><h3>跨學科 AI 課程設計</h3><p>用同一套能力框架，讓不同科目各自找到 AI 的學習入口。</p></article>
+            <article class="point accent-green fragment"><h3>AI 驅動 PBL</h3><p>讓學生運用編程、影像辨識、OCR、TTS 與生成式 AI 解決問題。</p></article>
+            <article class="point accent-rose fragment"><h3>教師 AI 素養提升</h3><p>以校本平台和共同備課，把個人嘗試變成團隊能力。</p></article>
+          </div>
+        </div>
+      </div>
+      <div class="footer-mark">Takeaways</div><div class="slide-no">3 / 24</div>
+    </section>
+
+    <section class="slide split-wide" data-title="為何需要生態圈">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">問題意識</p>
+          <h2>如果 AI 只是工具，學校很快會回到原點</h2>
+          <ul class="clean-list">
+            <li class="fragment">工具會更新，但學生需要的是判斷、表達、創造與驗證能力。</li>
+            <li class="fragment">教師會試用工具，但學校需要的是可複製、可支援、可持續的流程。</li>
+            <li class="fragment">活動可以很精彩，但課程需要螺旋式累積。</li>
+          </ul>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/images/global-research.jpg" alt="全球研究與未來技能圖像">
+          <figcaption>由未來技能反推校本 AI 課程設計</figcaption>
+        </figure>
+      </div>
+      <div class="footer-mark">從工具到系統</div><div class="slide-no">4 / 24</div>
+    </section>
+
+    <section class="slide" data-title="AI INFINITY 框架">
+      <div class="slide-inner">
+        <p class="eyebrow">AI INFINITY Blueprint</p>
+        <h2>五大元素，支撐一個可延伸的 AI 教育生態圈</h2>
+        <div class="flow">
+          <article class="step fragment" data-no="01"><h3>政策與願景</h3><p>明確把 AI 放進學校發展，而不是額外活動。</p></article>
+          <article class="step fragment" data-no="02"><h3>課程與專題</h3><p>由學科任務出發，讓 AI 服務學習目標。</p></article>
+          <article class="step fragment" data-no="03"><h3>平台與資源</h3><p>教師與學生共用校本網站、素材與回饋系統。</p></article>
+          <article class="step fragment" data-no="04"><h3>展示與回饋</h3><p>透過成果展、比賽、傳媒報導建立真實觀眾。</p></article>
+          <article class="step fragment" data-no="05"><h3>教師社群</h3><p>把一次成功經驗變成共同備課與再設計。</p></article>
+        </div>
+      </div>
+      <div class="footer-mark">五大元素</div><div class="slide-no">5 / 24</div>
+    </section>
+
+    <section class="slide split" data-title="AI 先導計劃">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">由校本計劃到外部協作</p>
+          <h2>AI INFINITY 不是孤立項目，而是把校內外資源連接起來</h2>
+          <p class="body">計劃同時承接校本課程、AI 先導支援、家長參與、學生專題與公開展示，形成一個可被看見的學習鏈。</p>
+          <div class="metric-grid">
+            <div class="metric fragment"><strong data-count="8">0</strong><span>科目連接</span></div>
+            <div class="metric fragment"><strong data-count="6">0</strong><span>年級發展</span></div>
+            <div class="metric fragment"><strong data-count="4">0</strong><span>AI 旗艦方向</span></div>
+          </div>
+        </div>
+        <figure class="hero-photo contain">
+          <img src="assets/images/ai-plan-design.png" alt="AI 先導計劃設計圖">
+          <figcaption>AI 先導計劃設計</figcaption>
+        </figure>
+      </div>
+      <div class="footer-mark">校本與外部資源</div><div class="slide-no">6 / 24</div>
+    </section>
+
+    <section class="slide" data-title="P1-P6 螺旋">
+      <div class="slide-inner">
+        <p class="eyebrow">P1-P6 Spiral Curriculum</p>
+        <h2>由淺入深，讓 AI 能力逐年累積</h2>
+        <div class="timeline">
+          <article class="timeline-item fragment"><h3>P1</h3><p>圖像、語音、故事與安全使用。</p></article>
+          <article class="timeline-item fragment"><h3>P2</h3><p>資料觀察、簡單分類與表達。</p></article>
+          <article class="timeline-item fragment"><h3>P3</h3><p>提示語、學科任務與小組創作。</p></article>
+          <article class="timeline-item fragment"><h3>P4</h3><p>感測器、IoT、專題探索。</p></article>
+          <article class="timeline-item fragment"><h3>P5</h3><p>AI 網站、自學、語音回饋與錯題重練。</p></article>
+          <article class="timeline-item fragment"><h3>P6</h3><p>公開展示、真實問題、跨科解決方案。</p></article>
+        </div>
+        <p class="quote fragment">低小建立信心，高小建立解難能力；AI 的位置不是取代學習，而是放大學生能做的事。</p>
+      </div>
+      <div class="footer-mark">螺旋式課程</div><div class="slide-no">7 / 24</div>
+    </section>
+
+    <section class="slide split-wide" data-title="八科 AI 教學">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">跨學科設計</p>
+          <h2>八科全面 AI 教學：每科都有自己的 AI 任務</h2>
+          <ul class="two-col-list">
+            <li class="fragment">中文：成語、文化、表達與故事創作</li>
+            <li class="fragment">英文：AI 默書、閱讀、口語與情境學習</li>
+            <li class="fragment">數學：可視化、錯題、語音解釋與自學</li>
+            <li class="fragment">科學：觀察、分類、感測與探究</li>
+            <li class="fragment">STEAM：編程、IoT、Vibe Coding</li>
+            <li class="fragment">體育與視藝：動作、圖像、作品再創造</li>
+          </ul>
+        </div>
+        <div class="mosaic">
+          <figure><img src="assets/images/english-ai.jpg" alt="英文 AI 學習"><figcaption>英文 AI</figcaption></figure>
+          <figure><img src="assets/images/math-comic.jpg" alt="數學漫畫"><figcaption>數學漫畫</figcaption></figure>
+          <figure><img src="assets/images/idiom-battle.jpg" alt="中文成語遊戲"><figcaption>中文成語</figcaption></figure>
+          <figure><img src="assets/images/ai-garden.jpg" alt="AI Garden"><figcaption>AI Garden</figcaption></figure>
+        </div>
+      </div>
+      <div class="footer-mark">跨科 AI</div><div class="slide-no">8 / 24</div>
+    </section>
+
+    <section class="slide split" data-title="教師平台">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">教師專用 AI 資源平台</p>
+          <h2>先減低教師負擔，才有空間做課程創新</h2>
+          <p class="body">平台不是只給學生使用，也支援教師製作教材、整理資源、設計題目、追蹤回饋，讓教學設計可以重用與改良。</p>
+          <div class="flow" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top:22px">
+            <article class="step fragment" data-no="01"><h3>整理</h3><p>把教師筆記、PPT、學生作品變成可用素材。</p></article>
+            <article class="step fragment" data-no="02"><h3>生成</h3><p>轉成簡報、測驗、學習卡、錄音題與回饋。</p></article>
+            <article class="step fragment" data-no="03"><h3>驗證</h3><p>以課堂表現與學生回應再設計。</p></article>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/images/teacher-platform-browser.jpg" alt="教師平台瀏覽器畫面">
+          <figcaption>校本 AI 學習平台與教材管線</figcaption>
+        </figure>
+      </div>
+      <div class="footer-mark">教師平台</div><div class="slide-no">9 / 24</div>
+    </section>
+
+    <section class="slide" data-title="NotebookLM 管線">
+      <div class="slide-inner">
+        <p class="eyebrow">NotebookLM Workflow</p>
+        <h2>從教師筆記到可用教材：把生成式 AI 放進製作流程</h2>
+        <div class="flow">
+          <article class="step fragment" data-no="01"><h3>教師筆記</h3><p>課本、教案、活動、學生常見錯誤。</p></article>
+          <article class="step fragment" data-no="02"><h3>NotebookLM</h3><p>整理內容、產出簡報、學習指南、測驗與摘要。</p></article>
+          <article class="step fragment" data-no="03"><h3>HTML 化</h3><p>轉成可互動、可追蹤、可部署的網頁教材。</p></article>
+          <article class="step fragment" data-no="04"><h3>課堂使用</h3><p>學生自學、回答、錄音、遊戲與回饋。</p></article>
+          <article class="step fragment" data-no="05"><h3>再設計</h3><p>用學生表現修訂下一輪內容。</p></article>
+        </div>
+        <p class="small" style="margin-top:22px">本版本先使用本機已匯出的教師筆記與 HTML/PDF 資料；NotebookLM CLI 登入後可再補充 notebook 原始內容。</p>
+      </div>
+      <div class="footer-mark">教師筆記到教材</div><div class="slide-no">10 / 24</div>
+    </section>
+
+    <section class="slide split-wide" data-title="數學 AI">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">案例一：數學 AI 自學網站</p>
+          <h2>學生不是只看答案，而是要說出自己的理解</h2>
+          <ul class="clean-list">
+            <li class="fragment">每課包括教學簡報、評估、遊戲、學習卡、資訊圖與歌曲。</li>
+            <li class="fragment">錄音題讓學生用語音解釋數學思路。</li>
+            <li class="fragment">錯題重練與進度追蹤，讓教師看見學習需要。</li>
+          </ul>
+        </div>
+        <div class="mosaic">
+          <figure class="wide"><img src="assets/images/math-class.jpg" alt="數學課堂"><figcaption>數學課堂</figcaption></figure>
+          <figure><img src="assets/images/math-comic.jpg" alt="數學漫畫"><figcaption>學生表達</figcaption></figure>
+          <figure><img src="assets/images/streams-full.jpg" alt="校本學習流程"><figcaption>自學流程</figcaption></figure>
+        </div>
+      </div>
+      <div class="footer-mark">數學 AI</div><div class="slide-no">11 / 24</div>
+    </section>
+
+    <section class="slide split" data-title="英文 AI">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">案例二：AI English 與 AI 默書</p>
+          <h2>讓學生在真實語境中讀、聽、說、用</h2>
+          <p class="body">英尖班不是只增加英文課，而是把英語放進日常學習、AI 自學和口語練習之中。</p>
+          <div class="flip-grid" style="margin-top:22px">
+            <div class="flip fragment"><div class="flip-inner"><div class="flip-face"><h3>讀</h3><p>閱讀與情境輸入</p></div><div class="flip-face back"><h3>AI 支援</h3><p>即時解釋、詞彙、例句</p></div></div></div>
+            <div class="flip fragment"><div class="flip-inner"><div class="flip-face"><h3>聽</h3><p>語音與默書任務</p></div><div class="flip-face back"><h3>AI 支援</h3><p>TTS、發音與自學</p></div></div></div>
+            <div class="flip fragment"><div class="flip-inner"><div class="flip-face"><h3>說</h3><p>表達與回饋</p></div><div class="flip-face back"><h3>AI 支援</h3><p>口語練習與提示</p></div></div></div>
+          </div>
+        </div>
+        <div class="mosaic">
+          <figure><img src="assets/images/english-ai.jpg" alt="英文 AI 學習"><figcaption>AI English</figcaption></figure>
+          <figure><img src="assets/images/english-dictation.jpg" alt="英文 AI 默書"><figcaption>AI 默書</figcaption></figure>
+          <figure class="wide"><img src="assets/images/three-streams.jpg" alt="英尖博藝創科班別"><figcaption>按天賦建立學習路徑</figcaption></figure>
+        </div>
+      </div>
+      <div class="footer-mark">AI English</div><div class="slide-no">12 / 24</div>
+    </section>
+
+    <section class="slide split-wide" data-title="AI 成語攻防戰">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">案例三：AI 成語攻防戰</p>
+          <h2>中文學習也可以是策略、創作與 AI 判斷</h2>
+          <ul class="clean-list">
+            <li class="fragment">學生抽取成語、理解意思、造句，再轉化為卡牌角色。</li>
+            <li class="fragment">AI 協助生成卡牌圖像、評分句子與管理遊戲效果。</li>
+            <li class="fragment">遊戲化不是娛樂化，而是讓學生反覆使用語文知識。</li>
+          </ul>
+        </div>
+        <div class="mosaic">
+          <figure class="wide"><img src="assets/images/idiom-battle.jpg" alt="AI 成語攻防戰"><figcaption>AI 成語攻防戰</figcaption></figure>
+          <figure><img src="assets/images/idiom-cards.jpg" alt="成語卡牌"><figcaption>卡牌化學習</figcaption></figure>
+          <figure><img src="assets/images/school-poster.jpg" alt="學校宣傳海報"><figcaption>由課堂到展示</figcaption></figure>
+        </div>
+      </div>
+      <div class="footer-mark">中文與 AI</div><div class="slide-no">13 / 24</div>
+    </section>
+
+    <section class="slide split" data-title="AI Garden">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">案例四：AI Garden 與 AI 國寶守衛戰</p>
+          <h2>把生態保育變成學生能設計的真實任務</h2>
+          <p class="body">學生運用感測器、圖像辨識、資料記錄與 AI 提示，設計植物守護、動物保育與校園生態方案。</p>
+          <ul class="clean-list">
+            <li class="fragment">由觀察校園環境開始。</li>
+            <li class="fragment">由 AI 生成與辨識支援資料整理。</li>
+            <li class="fragment">由公開展示檢驗表達與設計。</li>
+          </ul>
+        </div>
+        <div class="mosaic">
+          <figure><img src="assets/images/ai-garden.jpg" alt="AI Garden"><figcaption>AI Garden</figcaption></figure>
+          <figure><img src="assets/images/plant-id.jpg" alt="植物辨識"><figcaption>植物守護</figcaption></figure>
+          <figure><img src="assets/images/yaoshan-lizard.jpg" alt="瑤山鱷蜥"><figcaption>生態任務</figcaption></figure>
+          <figure><img src="assets/images/national-treasure.jpg" alt="AI 國寶守衛戰"><figcaption>國寶守衛戰</figcaption></figure>
+        </div>
+      </div>
+      <div class="footer-mark">STEAM 與生態</div><div class="slide-no">14 / 24</div>
+    </section>
+
+    <section class="slide split-wide" data-title="AI 中華文化試身室">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">案例五：AI 中華文化試身室</p>
+          <h2>文化傳承不只展示知識，也可以讓學生重新設計體驗</h2>
+          <ul class="clean-list">
+            <li class="fragment">以六大民族服飾作文化入口。</li>
+            <li class="fragment">用生成式 AI 讓學生試穿、比較、提問與介紹。</li>
+            <li class="fragment">由低年級試用與嘉賓回饋，形成真實展示情境。</li>
+          </ul>
+        </div>
+        <div class="mosaic">
+          <figure class="wide"><img src="assets/images/culture-fitting-award.jpg" alt="AI 中華文化試身室得獎合照"><figcaption>AI 中華文化試身室</figcaption></figure>
+          <figure><img src="assets/images/culture-fitting-demo.jpg" alt="嘉賓試用 AI 中華文化試身室"><figcaption>嘉賓試用</figcaption></figure>
+          <figure><img src="assets/images/plant-guardian-award.jpg" alt="AI 植物守護神得獎合照"><figcaption>學生發明</figcaption></figure>
+        </div>
+      </div>
+      <div class="footer-mark">文化與 AI</div><div class="slide-no">15 / 24</div>
+    </section>
+
+    <section class="slide split" data-title="智能 ID 卡">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">由成果展到學習身份</p>
+          <h2>智能 ID 卡與實時投票：讓展示變成資料回饋</h2>
+          <p class="body">學生作品不只「展出」，觀眾可以投票、回饋、留下數據，學生再用數據反思作品與表達。</p>
+          <div class="metric-grid">
+            <div class="metric fragment"><strong data-count="1">0</strong><span>校本身份入口</span></div>
+            <div class="metric fragment"><strong data-count="3">0</strong><span>展示、投票、回饋</span></div>
+            <div class="metric fragment"><strong data-count="360">0</strong><span>學習歷程視角</span></div>
+          </div>
+        </div>
+        <div class="mosaic">
+          <figure class="wide"><img src="assets/images/live-voting.jpg" alt="學生使用智能投票系統"><figcaption>實時投票</figcaption></figure>
+          <figure><img src="assets/images/principal-voting.jpg" alt="校長使用智能 ID 卡投票"><figcaption>智能 ID 卡</figcaption></figure>
+          <figure><img src="assets/images/corner-guardian-award.jpg" alt="轉角守護者得獎合照"><figcaption>真實觀眾</figcaption></figure>
+        </div>
+      </div>
+      <div class="footer-mark">展示與回饋</div><div class="slide-no">16 / 24</div>
+    </section>
+
+    <section class="slide" data-title="PBL 方法">
+      <div class="slide-inner">
+        <p class="eyebrow">PBL Method</p>
+        <h2>學生 AI 專題的共同流程</h2>
+        <div class="flow">
+          <article class="step fragment" data-no="01"><h3>看見問題</h3><p>從校園、社區、生態或文化現象開始。</p></article>
+          <article class="step fragment" data-no="02"><h3>定義任務</h3><p>把問題寫成學生能處理的設計挑戰。</p></article>
+          <article class="step fragment" data-no="03"><h3>選擇 AI</h3><p>辨識、生成、語音、OCR、資料分析各有用途。</p></article>
+          <article class="step fragment" data-no="04"><h3>做出原型</h3><p>用編程、感測器、網頁或卡牌把想法做出來。</p></article>
+          <article class="step fragment" data-no="05"><h3>展示修訂</h3><p>用觀眾回饋與數據反思作品。</p></article>
+        </div>
+      </div>
+      <div class="footer-mark">PBL 流程</div><div class="slide-no">17 / 24</div>
+    </section>
+
+    <section class="slide split-wide" data-title="教師專業">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">教師專業成長</p>
+          <h2>教師由內容提供者，轉為學習系統設計者</h2>
+          <ul class="clean-list">
+            <li class="fragment">不只是製作一份教材，而是設計一個學生可以互動、回饋、再嘗試的系統。</li>
+            <li class="fragment">不只是個別教師創新，而是把流程整理成共同備課資源。</li>
+            <li class="fragment">不只是完成活動，而是用資料和學生作品帶動下一輪課程。</li>
+          </ul>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/images/workshop-audience.jpg" alt="教師與家長工作坊">
+          <figcaption>教師與家長共同理解 AI 教育方向</figcaption>
+        </figure>
+      </div>
+      <div class="footer-mark">教師專業</div><div class="slide-no">18 / 24</div>
+    </section>
+
+    <section class="slide center" data-title="成效與證據">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">Evidence</p>
+          <h2>看得見的成效，不只在獎項，也在學生能否說清楚自己的設計</h2>
+          <div class="thumb-row">
+            <div class="thumb fragment"><img src="assets/images/corner-guardian-award.jpg" alt="轉角守護者"><span>校園安全</span></div>
+            <div class="thumb fragment"><img src="assets/images/plant-guardian-award.jpg" alt="AI 植物守護神"><span>生態保育</span></div>
+            <div class="thumb fragment"><img src="assets/images/culture-fitting-award.jpg" alt="AI 中華文化試身室"><span>文化傳承</span></div>
+          </div>
+          <div class="quote fragment">AI 教育最重要的證據，是學生能由「我用了 AI」進一步說出「我用 AI 解決了甚麼問題」。</div>
+        </div>
+      </div>
+      <div class="footer-mark">成果證據</div><div class="slide-no">19 / 24</div>
+    </section>
+
+    <section class="slide" data-title="校本藍圖">
+      <div class="slide-inner">
+        <p class="eyebrow">Implementation Blueprint</p>
+        <h2>一間學校可以如何開始建立 AI 教育生態圈？</h2>
+        <div class="roadmap">
+          <article class="step fragment" data-no="01"><h3>找一個真實學科任務</h3><p>先由一科、一課、一個學習難點開始，而不是全面更換課程。</p></article>
+          <article class="step fragment" data-no="02"><h3>建立共用素材庫</h3><p>把筆記、PPT、圖片、學生作品整理成可重用的來源。</p></article>
+          <article class="step fragment" data-no="03"><h3>做一個可展示原型</h3><p>用 HTML、表單、AI 回饋或簡單遊戲，讓學生真的使用。</p></article>
+        </div>
+      </div>
+      <div class="footer-mark">落地藍圖</div><div class="slide-no">20 / 24</div>
+    </section>
+
+    <section class="slide" data-title="風險與守則">
+      <div class="slide-inner">
+        <p class="eyebrow">Safeguards</p>
+        <h2>AI 教育需要創新，也需要清楚邊界</h2>
+        <div class="risk-grid">
+          <article class="risk-item accent-rose fragment"><h3>學生私隱</h3><p>公開簡報避免展示敏感學生資料；學生作品與相片需有合適授權。</p></article>
+          <article class="risk-item accent-amber fragment"><h3>內容準確</h3><p>AI 產出必須由教師審核，尤其是題目、知識點與文化資料。</p></article>
+          <article class="risk-item accent-blue fragment"><h3>工具依賴</h3><p>設計流程要可轉移，不把課程綁死在單一 AI 服務。</p></article>
+          <article class="risk-item accent-green fragment"><h3>教師負擔</h3><p>先共用模板和素材，讓創新變成減負，而不是額外工作。</p></article>
+        </div>
+      </div>
+      <div class="footer-mark">安全與治理</div><div class="slide-no">21 / 24</div>
+    </section>
+
+    <section class="slide" data-title="90 日路線圖">
+      <div class="slide-inner">
+        <p class="eyebrow">90 日落地路線圖</p>
+        <h2>由一個班、一個科、一個原型開始</h2>
+        <div class="roadmap">
+          <article class="step fragment" data-no="30"><h3>首 30 日</h3><p>選定一個學科單元，整理教師筆記與圖片，製作第一個 HTML 教材原型。</p></article>
+          <article class="step fragment" data-no="60"><h3>第 60 日</h3><p>加入學生互動、測驗、語音或作品提交，收集使用回饋。</p></article>
+          <article class="step fragment" data-no="90"><h3>第 90 日</h3><p>公開展示學生作品，整理成教師可重用的流程與模板。</p></article>
+        </div>
+      </div>
+      <div class="footer-mark">90 日行動</div><div class="slide-no">22 / 24</div>
+    </section>
+
+    <section class="slide split" data-title="觀眾可以明天開始">
+      <div class="slide-inner">
+        <div>
+          <p class="eyebrow">Tomorrow Actions</p>
+          <h2>明天回校可以做的三件事</h2>
+          <ul class="clean-list">
+            <li class="fragment">找一份已有 PPT 或教師筆記，先轉成一個互動頁。</li>
+            <li class="fragment">找一個學生真實問題，讓 AI 服務專題，而不是取代專題。</li>
+            <li class="fragment">找兩位同事共同備課，把成功流程整理成模板。</li>
+          </ul>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/images/expo-cta.jpg" alt="成果展示活動">
+          <figcaption>把一次展示變成下一輪課程起點</figcaption>
+        </figure>
+      </div>
+      <div class="footer-mark">行動建議</div><div class="slide-no">23 / 24</div>
+    </section>
+
+    <section class="slide center" data-title="結語">
+      <div class="slide-inner">
+        <div>
+          <img src="assets/images/school-badge.png" alt="梁校校徽" style="width:96px;height:96px;object-fit:contain;margin-bottom:22px">
+          <p class="eyebrow">AI INFINITY</p>
+          <h2>AI 教育的終點，不是更多工具，而是更多能創造的學生與教師</h2>
+          <p class="lead" style="margin-inline:auto">多謝各位</p>
+          <div class="badge-row" style="justify-content:center;margin-top:26px">
+            <span class="badge">樂善堂梁黃蕙芳紀念學校</span>
+            <span class="badge">楊錦鋒老師</span>
+            <span class="badge">Q&A</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-mark">結語</div><div class="slide-no">24 / 24</div>
+    </section>
+  </main>
+
+  <div class="progress-wrap" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+  <nav class="controls" aria-label="簡報控制">
+    <button class="icon-btn" id="prevBtn" title="上一頁" aria-label="上一頁">‹</button>
+    <button class="icon-btn" id="restartBtn" title="重新開始" aria-label="重新開始">↺</button>
+    <span class="counter" id="counter">1 / 24</span>
+    <button class="icon-btn" id="nextBtn" title="下一頁" aria-label="下一頁">›</button>
+  </nav>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const progressBar = document.getElementById('progressBar');
+    const counter = document.getElementById('counter');
+    let index = 0;
+    let fragmentIndex = 0;
+
+    function fragmentsFor(slide) {
+      return Array.from(slide.querySelectorAll('.fragment'));
+    }
+
+    function animateCounters(slide) {
+      slide.querySelectorAll('[data-count]').forEach((node) => {
+        const target = Number(node.dataset.count);
+        const duration = 680;
+        const start = performance.now();
+        const tick = (now) => {
+          const t = Math.min(1, (now - start) / duration);
+          const value = Math.round(target * (1 - Math.pow(1 - t, 3)));
+          node.textContent = value;
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+
+    function showSlide(nextIndex) {
+      slides[index].classList.remove('active');
+      index = Math.max(0, Math.min(slides.length - 1, nextIndex));
+      const slide = slides[index];
+      slide.classList.add('active');
+      fragmentIndex = 0;
+      fragmentsFor(slide).forEach((el) => {
+        el.classList.remove('visible');
+        if (el.classList.contains('flip')) el.classList.remove('revealed');
+      });
+      progressBar.style.width = `${((index + 1) / slides.length) * 100}%`;
+      counter.textContent = `${index + 1} / ${slides.length}`;
+      animateCounters(slide);
+    }
+
+    function revealNext() {
+      const items = fragmentsFor(slides[index]);
+      if (fragmentIndex < items.length) {
+        const item = items[fragmentIndex];
+        item.classList.add('visible');
+        if (item.classList.contains('flip')) item.classList.add('revealed');
+        fragmentIndex += 1;
+        return true;
+      }
+      return false;
+    }
+
+    function next() {
+      if (!revealNext()) showSlide(index + 1);
+    }
+
+    function prev() {
+      showSlide(index - 1);
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', next);
+    document.getElementById('prevBtn').addEventListener('click', prev);
+    document.getElementById('restartBtn').addEventListener('click', () => showSlide(0));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === ' ' || event.key === 'Enter') {
+        event.preventDefault();
+        next();
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        prev();
+      }
+      if (event.key.toLowerCase() === 'r') showSlide(0);
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>
